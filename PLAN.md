@@ -1,6 +1,13 @@
 # ruah-eval — Deep Build Plan
 
-> Read first: `../GROK_BUILD_PLAN.md` §T5, `../ENGINEERING_STANDARDS.md`.
+> **Question it answers.** Same task — which executor wins, and what did it cost?
+>
+> Eval stays micro (`GROK_BUILD_PLAN.md` §0.7 rule 6). Deterministic criteria
+> are the differentiator. Reject anything that drifts toward a multi-task
+> benchmark platform. Any work item that does not serve that question is
+> rejected.
+>
+> Read first: `../GROK_BUILD_PLAN.md` §T5 + §0.7, `../ENGINEERING_STANDARDS.md`.
 > Package: `@ruah-dev/eval` · CLI: `ruah eval …` · Build slot: **T5 (last — composes verify + opt)**
 
 ## 1. Where the code is today (verified 2026-08-18)
@@ -13,8 +20,12 @@ exist per its README.
 
 **M0 audit deliverable:** `docs/gap-analysis.md` — especially: how `criteria.ts`
 relates to ruah-verify's criteria model, and what `pricing.ts` duplicates from
-ruah-opt. The M1/M2 work below is mostly *integration*, and integration starts
-with knowing exactly what's duplicated.
+ruah-opt.
+
+**Status 2026-08-19.** M1–M3 are in source: verify-shaped criteria in-process
+(no verify peer dep), `--runs` + mock executors, `report --format md|html`.
+Remaining for §4: demo GIF (`files/demos/eval/` has HTML + md), npm publish
+(token blocked). Do not add LLM-as-judge or a hosted leaderboard.
 
 ## 2. Product shape
 

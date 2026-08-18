@@ -4,6 +4,9 @@ All notable changes to `@ruah-dev/eval` are documented here.
 
 ## Unreleased
 
+- README, PLAN, and `--help` lead with “Same task — which executor wins, and
+  what did it cost?” Eval stays micro. CLI test locks the question.
+
 - Verify-shaped criteria: `cmd` alias, `file_absent`, `file_matches`, `unverifiable`
   (never a pass). No `@ruah-dev/verify` dependency — same names, sandbox judge.
 - `ruah-eval report --format md|html` (html is offline, no CDN).

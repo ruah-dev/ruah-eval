@@ -29,7 +29,9 @@ export interface ParsedArgs {
 
 function buildHelp(): string {
 	return `
-ruah-eval — workflow-level evals: same task across executors, scored on acceptance criteria
+ruah-eval — Same task — which executor wins, and what did it cost?
+
+One task, N executors, deterministic criteria. Not a benchmark platform.
 
 Usage:
   ruah-eval init [--out <file>] [--force] [--json]

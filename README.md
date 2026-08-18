@@ -1,12 +1,26 @@
 # @ruah-dev/eval
 
-> Workflow-level evals — run the **same task** across executors/models, score on acceptance criteria, compare.
+> **Same task — which executor wins, and what did it cost?**
 
-Part of the [ruah](https://ruah.sh) ecosystem ([github.com/ruah-dev](https://github.com/ruah-dev)). Works completely standalone — no other ruah tool required.
+One task. N executors. Deterministic criteria as the judge. A scorecard with
+pass rate, cost, and wall time. That is the whole product. It is not a
+multi-task benchmark platform.
+
+Works standalone — no other ruah tool required. Criteria are verify-shaped
+(same names, judged in-process). There is no `@ruah-dev/verify` dependency.
+
+```bash
+npm i -g @ruah-dev/eval           # also installs `ruah`
+ruah eval init
+ruah eval run .ruah/evals/sample-eval.json --json
+ruah eval report results.json --format html --out scorecard.html
+```
+
+Requires Node.js >= 18. **Zero runtime dependencies.** Peer: `@ruah-dev/schema`.
 
 ## What it is
 
-`ruah-eval` is an eval harness for agent executors. You describe **one task** (prompt + optional sandbox seed files), a list of **executors** to run it on (any CLI agent, a local script, or a built-in deterministic mock), and **acceptance criteria** (shell commands, file existence, output regexes, JSON validity). The harness then:
+`ruah-eval` is a micro-benchmark harness. You describe **one task** (prompt + optional sandbox seed files), a list of **executors** to run it on (any CLI agent, a local script, or a built-in deterministic mock), and **acceptance criteria** (shell commands, file existence, output regexes, JSON validity, `unverifiable`). The harness then:
 
 1. Creates a fresh temp **sandbox** per run (executors can never write outside it)
 2. Runs each executor on the task, capturing output, exit code, and duration

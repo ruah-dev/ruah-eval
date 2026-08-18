@@ -46,11 +46,28 @@ describe("ruah-eval CLI", () => {
 	it("--help prints usage and exits 0", () => {
 		const res = run(["--help"], dir);
 		assert.equal(res.status, 0);
-		assert.ok(res.stdout.includes("workflow-level evals"));
+		assert.ok(
+			res.stdout.includes(
+				"Same task — which executor wins, and what did it cost?",
+			),
+		);
 		assert.ok(res.stdout.includes("init"));
 		assert.ok(res.stdout.includes("run <eval.json>"));
 		assert.ok(res.stdout.includes("scorecard"));
 		assert.ok(res.stdout.includes("compare"));
+	});
+
+	it("README leads with the one-line question", () => {
+		const readme = readFileSync(
+			join(__dirname, "..", "..", "README.md"),
+			"utf-8",
+		);
+		assert.match(
+			readme,
+			/\*\*Same task — which executor wins, and what did it cost\?\*\*/,
+		);
+		assert.match(readme, /ruah eval init/);
+		assert.match(readme, /[Dd]eterministic criteria/);
 	});
 
 	it("-h prints usage and exits 0", () => {
