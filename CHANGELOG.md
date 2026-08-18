@@ -2,6 +2,12 @@
 
 All notable changes to `@ruah-dev/eval` are documented here.
 
+## Unreleased
+
+- Verify-shaped criteria: `cmd` alias, `file_absent`, `file_matches`, `unverifiable`
+  (never a pass). No `@ruah-dev/verify` dependency — same names, sandbox judge.
+- `ruah-eval report --format md|html` (html is offline, no CDN).
+
 ## 0.1.0 — 2026-06-12
 
 Initial release.

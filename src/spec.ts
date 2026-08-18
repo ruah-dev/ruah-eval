@@ -19,8 +19,11 @@ export type ExecutorType = (typeof EXECUTOR_TYPES)[number];
 export const CHECK_TYPES = [
 	"command",
 	"file_exists",
+	"file_absent",
+	"file_matches",
 	"output_regex",
 	"json_valid",
+	"unverifiable",
 ] as const;
 
 /** Criterion check type. */
@@ -32,7 +35,9 @@ export interface CriterionCheck {
 	type: CheckType;
 	/** `command`: shell command run inside the sandbox; exit 0 = pass. */
 	command?: string;
-	/** `file_exists` / `json_valid`: path relative to the sandbox root. */
+	/** Verify-shaped alias for `command`. */
+	cmd?: string;
+	/** `file_exists` / `json_valid` / `file_matches`: path relative to the sandbox. */
 	path?: string;
 	/** `output_regex`: pattern tested against the executor's stdout. */
 	pattern?: string;
@@ -315,22 +320,38 @@ function validateCheck(
 		});
 		return;
 	}
-	if (
-		type === "command" &&
-		(typeof check.command !== "string" || check.command === "")
-	) {
-		errors.push({
-			path: `${path}.command`,
-			message: "command checks require a command",
-		});
+	if (type === "command") {
+		const cmd =
+			(typeof check.command === "string" && check.command) ||
+			(typeof check.cmd === "string" && check.cmd) ||
+			"";
+		if (cmd === "") {
+			errors.push({
+				path: `${path}.command`,
+				message: "command checks require a command",
+			});
+		} else {
+			check.command = cmd;
+		}
 	}
 	if (
-		type === "file_exists" &&
+		(type === "file_exists" ||
+			type === "file_absent" ||
+			type === "file_matches") &&
 		(typeof check.path !== "string" || check.path === "")
 	) {
 		errors.push({
 			path: `${path}.path`,
-			message: "file_exists checks require a path",
+			message: `${type} checks require a path`,
+		});
+	}
+	if (
+		type === "file_matches" &&
+		(typeof check.pattern !== "string" || check.pattern === "")
+	) {
+		errors.push({
+			path: `${path}.pattern`,
+			message: "file_matches checks require a pattern",
 		});
 	}
 	if (type === "output_regex") {

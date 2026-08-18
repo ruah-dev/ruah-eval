@@ -47,8 +47,63 @@ export function evaluateCriterion(
 		passed: true,
 	});
 	const check = criterion.check;
+	if (check.type === "command" && !check.command && check.cmd) {
+		check.command = check.cmd;
+	}
 
 	switch (check.type) {
+		case "unverifiable":
+			return {
+				id: criterion.id,
+				description: criterion.description,
+				passed: false,
+				detail: "unverifiable — not machine-checkable (never counted as pass)",
+			};
+
+		case "file_absent": {
+			if (!check.path) {
+				return fail("check.path is required for file_absent");
+			}
+			let abs: string;
+			try {
+				abs = resolveInside(ctx.sandboxDir, check.path);
+			} catch (err) {
+				return fail(err instanceof UserError ? err.message : String(err));
+			}
+			return existsSync(abs)
+				? fail(`file still exists: ${check.path}`)
+				: pass();
+		}
+
+		case "file_matches": {
+			if (!check.path) {
+				return fail("check.path is required for file_matches");
+			}
+			if (!check.pattern) {
+				return fail("check.pattern is required for file_matches");
+			}
+			let abs: string;
+			try {
+				abs = resolveInside(ctx.sandboxDir, check.path);
+			} catch (err) {
+				return fail(err instanceof UserError ? err.message : String(err));
+			}
+			if (!existsSync(abs)) {
+				return fail(`file not found: ${check.path}`);
+			}
+			let regex: RegExp;
+			try {
+				regex = new RegExp(check.pattern, check.flags);
+			} catch (err) {
+				const detail = err instanceof Error ? err.message : String(err);
+				return fail(`invalid regex: ${detail}`);
+			}
+			const text = readFileSync(abs, "utf-8");
+			return regex.test(text)
+				? pass()
+				: fail(`pattern /${check.pattern}/ not found in ${check.path}`);
+		}
+
 		case "file_exists": {
 			if (!check.path) {
 				return fail("check.path is required for file_exists");

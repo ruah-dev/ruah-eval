@@ -11,7 +11,11 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { UserError } from "./errors.js";
 import { sampleSpec } from "./init.js";
-import { renderComparisonMarkdown, renderScorecardMarkdown } from "./report.js";
+import {
+	renderComparisonMarkdown,
+	renderScorecardHtml,
+	renderScorecardMarkdown,
+} from "./report.js";
 import { type EvalResults, loadResults } from "./results.js";
 import { runEval } from "./runner.js";
 import { collectScorecards, compareScorecards } from "./score.js";
@@ -38,6 +42,8 @@ Usage:
 
   ruah-eval scorecard <results.json> [--json]
       Render a markdown scorecard (per-executor + per-criterion tables).
+  ruah-eval report <results.json> [--format md|html] [--out file] [--json]
+      Same tables as scorecard; html is a self-contained file.
 
   ruah-eval compare <results.json...> [--json]
       Rank executors across one or more results files and pick a winner.
@@ -170,6 +176,43 @@ async function cmdRun(args: ParsedArgs, json: boolean): Promise<void> {
 	console.log(renderScorecardMarkdown(results));
 }
 
+function cmdReport(args: ParsedArgs, json: boolean): void {
+	const file = args._[1];
+	if (!file) {
+		userError(
+			"missing <results.json> — usage: ruah-eval report <results.json>",
+			json,
+		);
+		return;
+	}
+	const results = loadResults(file);
+	const format =
+		typeof args.flags.format === "string" ? args.flags.format : "md";
+	if (format !== "md" && format !== "html") {
+		userError('--format must be "md" or "html"', json);
+		return;
+	}
+	const body =
+		format === "html"
+			? renderScorecardHtml(results)
+			: renderScorecardMarkdown(results);
+	const outFlag = args.flags.out;
+	if (typeof outFlag === "string") {
+		writeFileSync(resolve(process.cwd(), outFlag), body);
+		if (json) {
+			emitJson({ ok: true, written: outFlag, format, bytes: body.length });
+			return;
+		}
+		console.log(`Wrote ${outFlag}`);
+		return;
+	}
+	if (json) {
+		emitJson({ ok: true, format, body });
+		return;
+	}
+	console.log(body.trimEnd());
+}
+
 function cmdScorecard(args: ParsedArgs, json: boolean): void {
 	const file = args._[1];
 	if (!file) {
@@ -245,6 +288,9 @@ async function main(): Promise<void> {
 				break;
 			case "run":
 				await cmdRun(args, json);
+				break;
+			case "report":
+				cmdReport(args, json);
 				break;
 			case "scorecard":
 				cmdScorecard(args, json);

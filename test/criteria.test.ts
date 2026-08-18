@@ -133,6 +133,51 @@ describe("evaluateCriterion", () => {
 		assert.equal(evaluateCriterion(criterion, ctx()).passed, true);
 	});
 
+	it("unverifiable never passes", () => {
+		const outcome = evaluateCriterion(
+			{ id: "u1", check: { type: "unverifiable" } },
+			ctx(),
+		);
+		assert.equal(outcome.passed, false);
+		assert.match(outcome.detail ?? "", /unverifiable/);
+	});
+
+	it("file_absent and file_matches", () => {
+		writeFileSync(join(sandbox, "notes.md"), "hello ruah");
+		assert.equal(
+			evaluateCriterion(
+				{ id: "a", check: { type: "file_absent", path: "gone.txt" } },
+				ctx(),
+			).passed,
+			true,
+		);
+		assert.equal(
+			evaluateCriterion(
+				{ id: "b", check: { type: "file_absent", path: "notes.md" } },
+				ctx(),
+			).passed,
+			false,
+		);
+		assert.equal(
+			evaluateCriterion(
+				{
+					id: "c",
+					check: { type: "file_matches", path: "notes.md", pattern: "ruah" },
+				},
+				ctx(),
+			).passed,
+			true,
+		);
+	});
+
+	it("accepts verify-shaped cmd alias", { skip: isWindows }, () => {
+		const outcome = evaluateCriterion(
+			{ id: "d", check: { type: "command", cmd: "true" } },
+			ctx(),
+		);
+		assert.equal(outcome.passed, true);
+	});
+
 	it("command sees RUAH_EVAL_OUTPUT_FILE", { skip: isWindows }, () => {
 		const outputFile = join(sandbox, "..", `ruah-eval-out-${Date.now()}.txt`);
 		writeFileSync(outputFile, "the executor said HELLO");

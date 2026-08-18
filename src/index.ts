@@ -34,6 +34,7 @@ export {
 } from "./pricing.js";
 export {
 	renderComparisonMarkdown,
+	renderScorecardHtml,
 	renderScorecardMarkdown,
 } from "./report.js";
 export {

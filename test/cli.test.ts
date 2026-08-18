@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+	existsSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
@@ -150,6 +156,16 @@ describe("ruah-eval CLI", () => {
 		assert.ok(md.stdout.includes("| executor |"));
 		assert.ok(md.stdout.includes("mock-upper"));
 		assert.ok(md.stdout.includes("## Per-criterion"));
+
+		const html = run(
+			["report", "results.json", "--format", "html", "--out", "card.html"],
+			dir,
+		);
+		assert.equal(html.status, 0, html.stderr);
+		const body = readFileSync(join(dir, "card.html"), "utf8");
+		assert.match(body, /<title>/);
+		assert.equal(/https?:\/\//.test(body), false);
+		assert.match(body, /mock-upper/);
 	});
 
 	it("scorecard --json emits structured scorecards", () => {
