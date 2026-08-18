@@ -1,0 +1,52 @@
+# CI for @ruah-dev/eval
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    name: Build & Test (node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Clone schema sibling (resolves file:../ruah-schema)
+        run: |
+          git clone --depth 1 https://github.com/ruah-dev/ruah-schema ../ruah-schema
+          cd ../ruah-schema
+          npm install
+          npm run build
+
+      - name: Install
+        run: npm install
+
+      - name: Build
+        run: npm run build
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: CLI smoke
+        run: |
+          node bin/ruah-eval.js --help
+          node bin/ruah-eval.js --version
+          node bin/ruah-eval.js init --json
+          node bin/ruah-eval.js run .ruah/evals/sample-eval.json --json --out results.json
+          node bin/ruah-eval.js scorecard results.json
+          node bin/ruah-eval.js compare results.json --json
