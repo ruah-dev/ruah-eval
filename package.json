@@ -1,6 +1,6 @@
 {
 	"name": "@ruah-dev/eval",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Workflow-level evals \u2014 same task across executors/models, scored on acceptance criteria",
 	"type": "module",
 	"ruah": {

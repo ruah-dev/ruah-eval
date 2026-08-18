@@ -4,6 +4,8 @@ All notable changes to `@ruah-dev/eval` are documented here.
 
 ## Unreleased
 
+## 0.1.1 — 2026-08-19
+
 - README, PLAN, and `--help` lead with “Same task — which executor wins, and
   what did it cost?” Eval stays micro. CLI test locks the question.
 
