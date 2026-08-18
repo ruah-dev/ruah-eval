@@ -1,11 +1,11 @@
 {
 	"name": "@ruah-dev/eval",
 	"version": "0.1.0",
-	"description": "Workflow-level evals — same task across executors/models, scored on acceptance criteria",
+	"description": "Workflow-level evals \u2014 same task across executors/models, scored on acceptance criteria",
 	"type": "module",
 	"ruah": {
 		"namespace": "eval",
-		"description": "Workflow-level evals — same task across executors/models, scored on acceptance criteria"
+		"description": "Workflow-level evals \u2014 same task across executors/models, scored on acceptance criteria"
 	},
 	"bin": {
 		"ruah-eval": "./bin/ruah-eval.js"
@@ -70,7 +70,7 @@
 		"node": ">=18.0.0"
 	},
 	"dependencies": {
-		"@ruah-dev/cli": "^1.2.0"
+		"@ruah-dev/cli": "github:ruah-dev/ruah-cli#v1.2.2"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.4.10",
