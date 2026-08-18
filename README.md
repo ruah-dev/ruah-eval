@@ -22,8 +22,7 @@ The orchestrator (`@ruah-dev/orch`) already abstracts executors — but which ex
 ## Install
 
 ```bash
-npm i -g @ruah-dev/eval
-# or, via the top-level ruah CLI (auto-discovers installed @ruah-dev packages):
+npm i -g @ruah-dev/eval   # also installs `ruah`
 ruah eval --help
 ```
 
