@@ -21,12 +21,10 @@
 	"files": [
 		"dist/",
 		"bin/",
-		"scripts/",
 		"LICENSE",
 		"README.md"
 	],
 	"scripts": {
-		"postinstall": "node ./scripts/ensure-ruah.mjs",
 		"build": "tsc && chmod +x dist/cli.js",
 		"dev": "tsc --watch",
 		"typecheck": "tsc --noEmit",
@@ -68,9 +66,6 @@
 	"homepage": "https://ruah.sh",
 	"engines": {
 		"node": ">=18.0.0"
-	},
-	"dependencies": {
-		"@ruah-dev/cli": "github:ruah-dev/ruah-cli#v1.2.2"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.4.10",

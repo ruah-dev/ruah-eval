@@ -10,13 +10,16 @@ Works standalone — no other ruah tool required. Criteria are verify-shaped
 (same names, judged in-process). There is no `@ruah-dev/verify` dependency.
 
 ```bash
-npm i -g @ruah-dev/eval           # also installs `ruah`
+npm i -g @ruah-dev/cli @ruah-dev/eval
 ruah eval init
 ruah eval run .ruah/evals/sample-eval.json --json
 ruah eval report results.json --format html --out scorecard.html
+# or: ruah-eval run … --json
 ```
 
 Requires Node.js >= 18. **Zero runtime dependencies.** Peer: `@ruah-dev/schema`.
+Install `@ruah-dev/cli` alongside for the `ruah eval` front door; the standalone
+`ruah-eval` binary works without it.
 
 ## What it is
 
@@ -36,7 +39,7 @@ The orchestrator (`@ruah-dev/orch`) already abstracts executors — but which ex
 ## Install
 
 ```bash
-npm i -g @ruah-dev/eval   # also installs `ruah`
+npm i -g @ruah-dev/cli @ruah-dev/eval
 ruah eval --help
 ```
 

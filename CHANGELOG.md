@@ -6,6 +6,8 @@ All notable changes to `@ruah-dev/eval` are documented here.
 
 ## 0.1.1 — 2026-08-19
 
+- Drop `@ruah-dev/cli` runtime dependency and postinstall hook. The engine
+  has zero runtime deps; install `@ruah-dev/cli` separately for `ruah eval`.
 - README, PLAN, and `--help` lead with “Same task — which executor wins, and
   what did it cost?” Eval stays micro. CLI test locks the question.
 
